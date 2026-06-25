@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
+:root {
+  --bg: #f4f1ea;
+  --bg-accent: #e9f0ff;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(30, 41, 59, 0.12);
+  --line-strong: rgba(30, 41, 59, 0.18);
+  --text: #17181c;
+  --muted: #5b6472;
+  --brand: #3656ff;
+  --brand-2: #7c3aed;
+  --success: #1f9d74;
+  --warning: #c27803;
+  --danger: #d64545;
+  --shadow: 0 24px 60px rgba(17, 24, 39, 0.10);
+  --shadow-soft: 0 10px 28px rgba(17, 24, 39, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --font-ui: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(54, 86, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 92% 16%, rgba(124, 58, 237, 0.12), transparent 20%),
+    radial-gradient(circle at 20% 90%, rgba(31, 157, 116, 0.08), transparent 16%),
+    linear-gradient(180deg, #fbfaf8 0%, var(--bg) 100%);
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+.앱 {
+  width: min(1400px, calc(100% - 2rem));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1.15rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.카드 {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.사이드바 {
+  position: sticky;
+  top: 1rem;
+  height: calc(100vh - 2rem);
+  padding: 1.25rem;
+  display: grid;
+  align-content: start;
+  gap: 1.15rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(247, 244, 239, 0.92)),
+    var(--panel-strong);
+}
+
+.사이드바-헤더,
+.섹션-헤더 {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.배지 {
+  width: fit-content;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(54, 86, 255, 0.16);
+  background: rgba(54, 86, 255, 0.08);
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.설명 {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.사이드바-섹션 {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.사이드바 h2,
+.상단바 h2,
+.섹션-헤더 h2,
+.보고서-블록 h2,
+.사이드바-섹션 h2 {
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.흐름목록 {
+  padding-left: 1.15rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.상태 {
+  min-height: 4.6rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(54, 86, 255, 0.14);
+  background: linear-gradient(180deg, rgba(54, 86, 255, 0.08), rgba(255, 255, 255, 0.8));
+  color: #24304a;
+  line-height: 1.65;
+}
+
+.입력-블록 {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.입력-블록 span {
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.입력-블록 input,
+.텍스트영역 {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.입력-블록 input {
+  padding: 0.9rem 0.95rem;
+}
+
+.텍스트영역 {
+  min-height: 290px;
+  padding: 1rem 1.05rem;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.입력-블록 input::placeholder,
+.텍스트영역::placeholder {
+  color: #8a93a3;
+}
+
+.입력-블록 input:focus,
+.텍스트영역:focus,
+.버튼:focus {
+  outline: none;
+  border-color: rgba(54, 86, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(54, 86, 255, 0.12);
+}
+
+.메인 {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.상단바 {
+  padding: 1.1rem 1.3rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  background:
+    linear-gradient(135deg, rgba(54, 86, 255, 0.08), rgba(124, 58, 237, 0.04)),
+    rgba(255, 255, 255, 0.94);
+}
+
+.작은라벨 {
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.상단바 h2 {
+  font-size: clamp(1.7rem, 2.9vw, 2.4rem);
+  font-weight: 800;
+}
+
+.상단바-설명 {
+  max-width: 380px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.7;
+}
+
+.api-패널 {
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.api-그리드 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 320px);
+  gap: 1rem;
+  align-items: start;
+}
+
+.api-상태영역 {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.API상태 {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(54, 86, 255, 0.14);
+  background: #f6f8ff;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.api-버튼묶음 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.입력그룹 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.입력영역,
+.결과영역 {
+  padding: 1.2rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(249, 247, 242, 0.92)),
+    var(--panel);
+}
+
+.도구막대 {
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.버튼 {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.92rem 1.18rem;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+}
+
+.버튼:hover {
+  transform: translateY(-1px);
+}
+
+.주요 {
+  background: linear-gradient(135deg, var(--brand) 0%, #4f7cff 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.포인트 {
+  background: linear-gradient(135deg, var(--brand-2) 0%, #9b5cff 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.보조 {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--line);
+}
+
+.위험 {
+  background: linear-gradient(135deg, #d64545 0%, #ef6a6a 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.보고서방식,
+.보고서-제목,
+.생성시각 {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  color: #30384a;
+}
+
+.보고서방식 {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.보고서-제목 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+}
+
+.보고서-블록 {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.표-래퍼 {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.요약표 {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+.요약표 thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.95rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: #f6f8ff;
+  color: #27324a;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.요약표 td {
+  padding: 0.9rem 0.85rem;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
+  vertical-align: top;
+  line-height: 1.55;
+  color: #22304a;
+}
+
+.요약표 tbody tr:nth-child(even) {
+  background: rgba(246, 248, 255, 0.85);
+}
+
+.요약표 tbody tr.high-priority {
+  background: linear-gradient(90deg, rgba(54, 86, 255, 0.08), rgba(124, 58, 237, 0.08));
+}
+
+.요약표 tbody tr.high-priority td {
+  font-weight: 700;
+}
+
+.빈-상태 {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.출력영역 {
+  margin: 0;
+  min-height: 380px;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2738;
+  white-space: pre-wrap;
+  line-height: 1.78;
+  overflow: auto;
+}
+
+.생성시각 {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1120px) {
+  .앱 {
+    grid-template-columns: 1fr;
+  }
+
+  .사이드바 {
+    position: static;
+    height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .상단바,
+  .입력그룹,
+  .api-그리드 {
+    grid-template-columns: 1fr;
+  }
+
+  .상단바-설명 {
+    max-width: none;
+    text-align: left;
+  }
+
+  .도구막대,
+  .api-버튼묶음 {
+    flex-direction: column;
+  }
+
+  .버튼 {
+    width: 100%;
+  }
+}
